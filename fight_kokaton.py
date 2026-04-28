@@ -31,10 +31,10 @@ class Bird:
     ゲームキャラクター（こうかとん）に関するクラス
     """
     delta = {  # 押下キーと移動量の辞書
-        pg.K_UP: (0, -5),
-        pg.K_DOWN: (0, +5),
-        pg.K_LEFT: (-5, 0),
-        pg.K_RIGHT: (+5, 0),
+        pg.K_w: (0, -5),#UPからwに変更　上
+        pg.K_s: (0, +5),#DOWNからsに変更　下
+        pg.K_a: (-5, 0),#LEFTからaに変更　左
+        pg.K_d: (+5, 0),#RIGHTからdに変更　右
     }
     img0 = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     img = pg.transform.flip(img0, True, False)  # デフォルトのこうかとん（右向き）
@@ -220,7 +220,6 @@ def main():
                         bird.change_img(6, screen)# 練習３ よろこび
                         score.score += 1
                         break
-
             if bomb is not None:
                 if bird.rct.colliderect(bomb.rct):
                 # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
