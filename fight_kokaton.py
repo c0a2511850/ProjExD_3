@@ -161,6 +161,7 @@ def main():
             if beam.rct.colliderect(bomb.rct): #衝突判定
                 beam=None
                 bomb=None
+                bird.change_img(6, screen)
 
                 
         if bomb is not None:
